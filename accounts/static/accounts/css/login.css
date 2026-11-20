@@ -1,0 +1,46 @@
+/* Login page: cobalt blue, two-panel layout */
+.login-page {
+  --accent: #2f4bff;
+  --accent-dark: #1f33c4;
+}
+
+.split { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+
+.side {
+  background: var(--accent);
+  color: #fff;
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.brand { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+.side-copy {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+  margin: 0;
+}
+
+.panel { display: grid; place-items: center; padding: 32px; }
+.card { width: 100%; max-width: 380px; }
+.card h2 { font-size: 2rem; margin-bottom: 24px; }
+
+.alert {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  font-size: 0.92rem;
+}
+.switch { margin: 20px 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+
+@media (max-width: 760px) {
+  .split { grid-template-columns: 1fr; }
+  .side { padding: 28px; gap: 24px; }
+  .side-copy { font-size: 1.6rem; }
+}

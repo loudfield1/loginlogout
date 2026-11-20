@@ -1,0 +1,17 @@
+{% extends "accounts/base.html" %}
+{% load static %}
+{% block title %}Signed out · Harbor{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'accounts/css/logout.css' %}">{% endblock %}
+{% block body_class %}logout-page{% endblock %}
+
+{% block content %}
+<main class="center">
+  <div class="card">
+    <div class="mark" aria-hidden="true"></div>
+    <h1>You're signed out</h1>
+    <p>Your session has ended. Log back in whenever you're ready.</p>
+    <a href="{% url 'login' %}" class="btn">Log in again</a>
+    <a href="{% url 'register' %}" class="link">Create a new account</a>
+  </div>
+</main>
+{% endblock %}

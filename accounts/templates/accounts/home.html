@@ -1,0 +1,33 @@
+{% extends "accounts/base.html" %}
+{% load static %}
+{% block title %}Home · Harbor{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'accounts/css/home.css' %}">{% endblock %}
+{% block body_class %}home-page{% endblock %}
+
+{% block content %}
+<nav class="navbar">
+  <a href="{% url 'home' %}" class="nav-brand">Harbor</a>
+  <ul class="nav-links">
+    <li><a href="{% url 'home' %}" class="active">Home</a></li>
+  </ul>
+  <div class="nav-user">
+    <span class="nav-name">{{ user.first_name|default:user.username }}</span>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button type="submit" class="logout-btn">Log out</button>
+    </form>
+  </div>
+</nav>
+
+<main class="content">
+  <h1>Welcome back, {{ user.first_name|default:user.username }}.</h1>
+  <p class="lede">This page is only visible to logged-in users.</p>
+
+  <dl class="details">
+    <div><dt>Name</dt><dd>{{ user.get_full_name }}</dd></div>
+    <div><dt>Username</dt><dd>{{ user.username }}</dd></div>
+    <div><dt>Email</dt><dd>{{ user.email }}</dd></div>
+    <div><dt>Member since</dt><dd>{{ user.date_joined|date:"F j, Y" }}</dd></div>
+  </dl>
+</main>
+{% endblock %}

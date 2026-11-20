@@ -1,0 +1,28 @@
+/* Logout page: warm amber, single centered message */
+.logout-page {
+  --accent: #c2410c;
+  --accent-dark: #9a3412;
+  background: #fff4e8;
+}
+
+.center { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+
+.card {
+  background: var(--white);
+  border: 1.5px solid #f5d5b5;
+  border-radius: 16px;
+  padding: 44px 40px;
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+}
+.mark {
+  width: 56px; height: 56px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 8px #fde3cc;
+}
+.card h1 { font-size: 2rem; margin-bottom: 10px; }
+.card p { color: var(--ink-soft); margin: 0 0 26px; }
+.link { display: inline-block; margin-top: 16px; font-weight: 500; color: var(--accent); }
